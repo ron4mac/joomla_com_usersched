@@ -3,7 +3,7 @@
 * @package		com_usersched
 * @copyright	Copyright (C) 2015-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.4.0
+* @since		1.4.2
 */
 defined('_JEXEC') or die;
 
@@ -13,6 +13,7 @@ use Joomla\CMS\Access\Access;
 use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Application\ApplicationHelper;
+use RJCreations\Library\RJUserCom;
 
 class UserSchedHelper
 {
@@ -72,13 +73,8 @@ class UserSchedHelper
 	public static function getDbasePath ($uid, $isgrp): string
 	{
 		$cmp = ApplicationHelper::getComponentName();
-
-		$results = Factory::getApplication()->triggerEvent('onRjuserDatapath');
-		$sdp = isset($results[0]) ? trim($results[0]) : '';
-		if (!$sdp) $sdp = 'userstor';
-
+		$sdp = RJUserCom::getStorageBase();
 		$pfx = $isgrp ? '_' : '@';
-
 		return $sdp.'/'.$pfx.$uid.'/'.$cmp;
 	}
 
